@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <style>
+        body 
+        {
+            background-color: #f57eae58;
+            font-family: 'Momo Trust Display', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .note 
+        {
+            background: white;
+            width: 800px;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            border: 1px solid #ddd;
+            background-image: linear-gradient(to bottom, transparent 35px, #f2f2f2 36px);
+            background-size: 100% 36px;
+            position: relative;
+        }
+
+        .note::before 
+        {
+            content: "";
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #f57eae58;
+        }
+
+        h1 
+        {
+            text-align: center;
+            color: #ed65b097;
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .calculator
+        {
+            text-align: center;
+            color: #ed65b097;
+            font-size: 20px;
+            background-color: #ffffffcc;
+            margin: 40px auto;
+            padding: 25px;
+            width: 90%;
+            margin-top: 15px;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input 
+        {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ff5fa97d;
+            width: 50%;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-size: 1em;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+        }
+
+         button 
+        {
+            background-color: #ff5fa97d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.076);
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        button:hover 
+        {
+            background-color: #f25b8b62;
+            transform: scale(1.05);
+        }
+
+        .BacktoHome 
+        {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .BacktoHome a
+        {
+            text-align: center;
+            text-decoration: none;
+            font-size: 20px;
+            background-color: #ff5fa97d;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.123);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .BacktoHome a:hover 
+        {
+            background-color: #f25b8b62;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="note">
+        <h1>⋆ Income Tax Calculator ⋆</h1>
+    
+       
+       <div class="calculator">
+            <label for="01">Input Taxable Income:</label><br>
+            <input id="01" name="01" type="number"><br>
+
+            <button onclick="computeIncomeTax()">Compute Income Tax</button>
+            <button onclick="clearvaluesIncometax()">Clear Values</button><br>
+
+            <label for="03" id="02">Income Tax:</label><br>
+            <input id="03" name="03" type="number" readonly>
+            
+        </div>
+            <div class="BacktoHome">
+            <a href="Main.html">Back to Home Page</a>
+        </div>
+    </div>
+    
+<script>
+    function computeIncomeTax() 
+    {
+    var tax_income, rate, income_tax;
+    tax_income = document.getElementById("01").value * 1;
+
+        if (tax_income > 8000000) 
+        {
+            rate = (tax_income - 8000000) * 0.35;
+            income_tax = 2410000 + rate;
+        } 
+        else if (tax_income > 2000000) 
+        {
+            rate = (tax_income - 2000000) * 0.32;
+            income_tax = 490000 + rate;
+        } 
+        else if (tax_income > 800000) 
+        {
+            rate = (tax_income - 800000) * 0.30;
+            income_tax = 130000 + rate;
+        } 
+        else if (tax_income > 400000) 
+        {
+            rate = (tax_income - 400000) * 0.25;
+            income_tax = 30000 + rate;
+        } 
+        else if (tax_income > 250000) 
+        {
+            rate = (tax_income - 250000) * 0.20;
+            income_tax = rate;
+        } 
+        else 
+        {
+            income_tax = 0;
+        }
+            document.getElementById("02").innerHTML='Income Tax:';
+            document.getElementById("03").value = income_tax.toFixed(2);
+    }
+
+function clearvaluesIncometax() 
+    {
+        document.getElementById("01").value='';
+        document.getElementById("02").innerHTML='Income Tax:';
+        document.getElementById("03").value='';
+    }
+</script>
+</body>
+</html>
